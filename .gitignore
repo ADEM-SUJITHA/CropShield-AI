@@ -6,3 +6,12 @@ coverage/
 *.log
 .env*
 !.env.example
+datasets/raw/
+datasets/processed/
+datasets/splits/
+ml/artifacts/
+**/__pycache__/
+.venv/
+*.pt
+*.pth
+*.onnx

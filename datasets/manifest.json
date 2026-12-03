@@ -1,0 +1,95 @@
+{
+  "version": "1.0.0",
+  "project": "Rythu Sethu (AP Smart Agri Advisor)",
+  "leakagePolicy": "Track original source provenance, compute MD5 + perceptual hashes across all splits, and group near-duplicate images into a single split before training.",
+  "datasets": [
+    {
+      "priority": 1,
+      "id": "plant_expert_vqa",
+      "name": "PlantExpertVQA",
+      "purpose": "VLM training, symptom reasoning, and QA pairs",
+      "crops": ["multi-crop (38 species)"],
+      "license": "CC BY 4.0 (verify individual source-image rights before redistribution)",
+      "localDir": "datasets/raw/plant_expert_vqa",
+      "sourceUrl": "https://eranario.github.io/",
+      "deduplicateAgainst": ["plant_village", "plant_doc"]
+    },
+    {
+      "priority": 2,
+      "id": "icar_rice_maize",
+      "name": "ICAR Rice & Maize Disease Dataset",
+      "purpose": "Primary Indian real-field rice & maize classification",
+      "crops": ["rice", "maize"],
+      "license": "ICAR Data Use License",
+      "localDir": "datasets/raw/icar_rice_maize",
+      "sourceUrl": "https://aikosh.indiaai.gov.in/",
+      "deduplicateAgainst": []
+    },
+    {
+      "priority": 3,
+      "id": "arten_multi_crop",
+      "name": "ARTEN-Enhanced Multi-Crop Dataset",
+      "purpose": "Reproducible multi-crop baseline with pre-defined splits",
+      "crops": ["multi-crop (5 crops, 29 classes)"],
+      "license": "CC BY 4.0",
+      "localDir": "datasets/raw/arten_multi_crop",
+      "sourceUrl": "https://www.nature.com/sdata/",
+      "deduplicateAgainst": ["plant_village"]
+    },
+    {
+      "priority": 4,
+      "id": "plant_doc",
+      "name": "PlantDoc",
+      "purpose": "Uncontrolled real-world field evaluation",
+      "crops": ["multi-crop"],
+      "license": "CC BY 4.0",
+      "localDir": "datasets/raw/plant_doc",
+      "sourceUrl": "https://github.com/pratikkayal/PlantDoc-Dataset",
+      "deduplicateAgainst": ["plant_expert_vqa"]
+    },
+    {
+      "priority": 5,
+      "id": "plant_village",
+      "name": "PlantVillage",
+      "purpose": "Pretraining baseline only (lab/controlled backgrounds)",
+      "crops": ["multi-crop (14 crops, 38 classes)"],
+      "license": "CC BY-SA 3.0",
+      "localDir": "datasets/raw/plant_village",
+      "sourceUrl": "https://huggingface.co/datasets",
+      "deduplicateAgainst": ["plant_expert_vqa", "arten_multi_crop"]
+    },
+    {
+      "priority": 6,
+      "id": "digital_green",
+      "name": "Digital Green Crop Disease Expert Annotations",
+      "purpose": "Indian crop expert diagnosis and symptom annotations",
+      "crops": ["indian-multi-crop"],
+      "license": "CC BY 4.0",
+      "localDir": "datasets/raw/digital_green",
+      "sourceUrl": "https://huggingface.co/datasets",
+      "deduplicateAgainst": []
+    },
+    {
+      "priority": 7,
+      "id": "ip102",
+      "name": "IP102 Insect Pest Dataset",
+      "purpose": "Pest recognition extension (102 pest classes)",
+      "crops": ["pest-classes"],
+      "license": "Academic use only (verify web-sourced image rights)",
+      "localDir": "datasets/raw/ip102",
+      "sourceUrl": "https://github.com/xpwu95/IP102",
+      "deduplicateAgainst": []
+    },
+    {
+      "priority": 8,
+      "id": "wheat_fungi",
+      "name": "Wheat Fungi Diseases",
+      "purpose": "Optional wheat-specific evaluation",
+      "crops": ["wheat"],
+      "license": "Dataset terms & conditions (registration required)",
+      "localDir": "datasets/raw/wheat_fungi",
+      "sourceUrl": "https://wfd.sysbio.ru/",
+      "deduplicateAgainst": []
+    }
+  ]
+}

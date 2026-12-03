@@ -54,7 +54,7 @@ export const TRANSLATIONS = {
     quizQ4:
       'Do you have any active agricultural bank crop loans (eligible for Sunna Vaddi)?',
     quizQ5:
-      'Are you planning or in need of efficient micro-irrigation (drip/sprinklers under AP-MIP)?',
+      'Do you want 100% state-paid crop insurance coverage (Dr. YSR Free Crop Insurance via e-Crop)?',
     yes: 'YES',
     no: 'NO',
     results: 'Your Eligible AP State Schemes & Subsidies',
@@ -62,10 +62,22 @@ export const TRANSLATIONS = {
       'Based on your responses, you are highly eligible for the following support lines:',
     notEligible:
       'No exact matches based on these answers. Consult your local RBK Village Agriculture Assistant (VAA) for manual assistance.',
+    noCentersFound:
+      'No RBK or KVK centers match your current filter. Try clearing the search or choosing another district.',
+    districtLabel: 'District:',
+    portalTagline: 'Government of Andhra Pradesh • Agri-Advisory Portal',
+    sahaayamBadge: 'Sahaayam',
+    tickerDefault: 'Farmers State Advisory Portal Live.',
+    callCenterLabel: 'Farmer Call-Center',
+    aiActiveBadge: 'AI Guided Advisories Active',
+    footerTitle:
+      'Rythu Sethu — Andhra Pradesh State Farmers Support & Agricultural Schemes Resource',
+    footerMeta: 'AP 26 Districts • Hybrid AI Guarded',
     applyNow: 'How to Apply',
     benefits: 'Scheme Benefits',
     criteriaNeeded: 'Eligibility Criteria',
-    nearestTitle: 'Locate Rythu Bharosa Kendralu (RBKs) & Krishi Vigyan Kendras (KVKs)',
+    nearestTitle:
+      'Locate Rythu Bharosa Kendralu (RBKs) & Krishi Vigyan Kendras (KVKs)',
     nearestDesc:
       'Andhra Pradesh operates over 10,000 village Rythu Bharosa Kendralu (RBKs) alongside regional KVK stations. Filter by district to locate your center and contact Agriculture/Horticulture assistants directly.',
     filterDistrict: 'All Andhra Pradesh Districts',
@@ -98,8 +110,7 @@ export const TRANSLATIONS = {
       'How to get 100% interest subvention under Sunna Vaddi Panta Runalu?',
     sampleQ5:
       'What fertilizer dosage is recommended for Guntur Chilli or Coastal Paddy under ANGRAU guidelines?',
-    sampleQ6:
-      'How do I apply for 90% subsidy drip irrigation under AP-MIP?',
+    sampleQ6: 'How do I apply for 90% subsidy drip irrigation under AP-MIP?',
     sampleQ7:
       'Where can I get certified seeds and soil testing through village RBK?',
     backToQuiz: 'Reset Quiz',
@@ -159,8 +170,7 @@ export const TRANSLATIONS = {
       'మీ మొత్తం భూమి 5 ఎకరాలు లేదా అంతకంటే తక్కువగా ఉందా (చిన్న/సన్నకారు రైతు)?',
     quizQ4:
       'మీకు బ్యాంకులలో ఏదైనా పంట రుణం బకాయి ఉందా (సున్నా వడ్డీ అర్హత కోసం)?',
-    quizQ5:
-      'మీరు AP-MIP కింద డ్రిప్ లేదా స్ప్రింక్లర్ సూక్ష్మ నీటి పారుదల పరికరాలు పొందాలనుకుంటున్నారా?',
+    quizQ5: 'మీ పంటలకు ఈ-పంట (e-Crop) ద్వారా 100% ఉచిత పంటల బీమా రక్షణ కావాలా?',
     yes: 'అవును',
     no: 'కాదు',
     results: 'మీరు అర్హత సాధించిన ఆంధ్రప్రదేశ్ ప్రభుత్వ పథకాలు',
@@ -168,6 +178,17 @@ export const TRANSLATIONS = {
       'మీ సమాధానాల ప్రకారం, మీరు ఈ క్రింది పథకాలకు అర్హత పొందే అవకాశం ఉంది:',
     notEligible:
       'ఖచ్చితమైన సరిపోలికలు లేవు. సహాయం కోసం మీ గ్రామ RBK వ్యవసాయ సహాయకుడిని (VAA) సంప్రదించండి.',
+    noCentersFound:
+      'మీ శోధనకు సరిపోయే RBK లేదా KVK కేంద్రాలు కనుగొనబడలేదు. దయచేసి ఫిల్టర్లను మార్చి ప్రయత్నించండి.',
+    districtLabel: 'జిల్లా:',
+    portalTagline: 'ఆంధ్రప్రదేశ్ ప్రభుత్వం • వ్యవసాయ సలహా వేదిక',
+    sahaayamBadge: 'సహాయం',
+    tickerDefault: 'ఆంధ్రప్రదేశ్ రాష్ట్ర రైతు సలహా పోర్టల్ అందుబాటులో ఉంది.',
+    callCenterLabel: 'రైతు కాల్-సెంటర్',
+    aiActiveBadge: 'AI వ్యవసాయ సలహాలు సక్రియం',
+    footerTitle:
+      'రైతు సేతు — ఆంధ్రప్రదేశ్ రాష్ట్ర రైతు సహాయ & ప్రభుత్వ పథకాల సమాచార వేదిక',
+    footerMeta: 'AP 26 జిల్లాలు • AI సహాయక వ్యవస్థ',
     applyNow: 'దరఖాస్తు విధానం',
     benefits: 'పథకం ప్రయోజనాలు',
     criteriaNeeded: 'అర్హత నిబంధనలు',
@@ -198,14 +219,12 @@ export const TRANSLATIONS = {
       'నా వరి పంట 60 రోజుల వయస్సులో ఉంది, సుడిదోమ లేదా ఆకులు పసుపు రంగులోకి మారుతున్నాయి. నేను ఏమి చేయాలి?',
     sampleQ2:
       'నాకు అన్నదాత సుఖీభవ / రైతు భరోసా పెట్టుబడి సాయం ఎలా అందుతుంది? ఎప్పుడు విడుదల అవుతుంది?',
-    sampleQ3:
-      'ఈ-పంట (e-Panta) నమోదు ద్వారా ఉచిత పంటల బీమా ఎలా వర్తిస్తుంది?',
+    sampleQ3: 'ఈ-పంట (e-Panta) నమోదు ద్వారా ఉచిత పంటల బీమా ఎలా వర్తిస్తుంది?',
     sampleQ4:
       'సున్నా వడ్డీ పంట రుణాల పథకం కింద పూర్తి వడ్డీ రాయితీ ఎలా పొందాలి?',
     sampleQ5:
       'ఆచార్య ఎన్జీ రంగా వర్సిటీ (ANGRAU) ప్రకారం మిరప మరియు వరి పంటలకు ఎరువుల మోతాదు ఎంత?',
-    sampleQ6:
-      'AP-MIP కింద 90% సబ్సిడీతో డ్రిప్ ఇరిగేషన్ ఎలా పొందాలి?',
+    sampleQ6: 'AP-MIP కింద 90% సబ్సిడీతో డ్రిప్ ఇరిగేషన్ ఎలా పొందాలి?',
     sampleQ7:
       'గ్రామ రైతు భరోసా కేంద్రం (RBK) ద్వారా నాణ్యమైన విత్తనాలు మరియు భూసార పరీక్ష ఎలా పొందాలి?',
     backToQuiz: 'తిరిగి క్విజ్ ప్రారంభించండి',
@@ -213,7 +232,8 @@ export const TRANSLATIONS = {
   },
   ur: {
     appName: 'ریتھو سیتھو',
-    tagline: 'آندھرا پردیش کے کسانوں کے لیے واحد ونڈو ایڈوائزری اور اسکیموں کا مرکز',
+    tagline:
+      'آندھرا پردیش کے کسانوں کے لیے واحد ونڈو ایڈوائزری اور اسکیموں کا مرکز',
     selectLang: 'زبان منتخب کریں',
     chatTab: 'زرعی ماہر چیٹ',
     quizTab: 'اسکیم اہلیت چیک',
@@ -259,11 +279,11 @@ export const TRANSLATIONS = {
     quizDesc:
       'اپنے زمینی ریکارڈ کے مطابق ان 5 سوالات کے آسان جوابات ہاں یا ناں میں دیں اور جانیں کہ آپ کن آندھرا پردیش سرکاری اسکیموں کے اہل ہیں۔',
     quizQ1: 'کیا آپ آندھرا پردیش ریاست کے مستقل رہائشی ہیں؟',
-    quizQ2:
-      'کیا آپ قابل کاشت زرعی زمین کے مالک (یا CCRC کرایہ دار کارڈ) ہیں؟',
+    quizQ2: 'کیا آپ قابل کاشت زرعی زمین کے مالک (یا CCRC کرایہ دار کارڈ) ہیں؟',
     quizQ3: 'کیا آپ کے پاس 5 ایکڑ یا اس سے کم زمین ہے (چھوٹے کسان)؟',
     quizQ4: 'کیا آپ کے پاس بینک کا کوئی بقایا زرعی فصل قرضہ ہے؟',
-    quizQ5: 'کیا آپ کو AP-MIP کے تحت ڈرپ یا اسپرنکلر آبپاشی سامان کی ضرورت ہے؟',
+    quizQ5:
+      'کیا آپ ای-کراپ (e-Crop) کے ذریعے 100 فیصد مفت فصل انشورنس تحفظ چاہتے ہیں؟',
     yes: 'ہاں',
     no: 'ناں',
     results: 'آپ کی اہل آندھرا پردیش سرکاری اسکیمیں',
@@ -271,6 +291,17 @@ export const TRANSLATIONS = {
       'آپ کے جوابات کی بنیاد پر، آپ مندرجہ ذیل سپورٹ اسکیموں کے اہل ہیں:',
     notEligible:
       'معلومات کی بنیاد پر کوئی اسکیم مماثل نہیں ملی۔ مدد کے لیے مقامی آر بی کے افسر سے رابطہ کریں۔',
+    noCentersFound:
+      'موجودہ فلٹر کے مطابق کوئی RBK یا KVK مرکز نہیں ملا۔ براہ کرم تلاش تبدیل کر کے دوبارہ کوشش کریں۔',
+    districtLabel: 'ضلع:',
+    portalTagline: 'حکومت آندھرا پردیش • زرعی مشاورتی پورٹل',
+    sahaayamBadge: 'سہایم',
+    tickerDefault: 'کسان ریاستی مشاورتی پورٹل فعال ہے۔',
+    callCenterLabel: 'کسان کال سینٹر',
+    aiActiveBadge: 'AI زرعی رہنمائی فعال',
+    footerTitle:
+      'ریتھو سیتھو — آندھرا پردیش کسان معاونت اور زرعی اسکیموں کا مرکز',
+    footerMeta: 'AP 26 اضلاع • ہائبرڈ AI رہنمائی',
     applyNow: 'کیسے اپلائی کریں',
     benefits: 'اسکیم کے فوائد',
     criteriaNeeded: 'اہلیت کے شرائط',
@@ -307,8 +338,7 @@ export const TRANSLATIONS = {
       'سنا وڈی فصل قرض اسکیم کے تحت 100 فیصد سود معافی کے کیا شرائط ہیں؟',
     sampleQ5:
       'آچاریہ این جی رنگا یونیورسٹی (ANGRAU) کے مطابق مرچ اور دھان کے لیے کھاد کا کیا تناسب ہے؟',
-    sampleQ6:
-      'AP-MIP اسکیم کے تحت 90 فیصد سبسڈی پر ڈرپ سسٹم کیسے حاصل کریں؟',
+    sampleQ6: 'AP-MIP اسکیم کے تحت 90 فیصد سبسڈی پر ڈرپ سسٹم کیسے حاصل کریں؟',
     sampleQ7:
       'مجھے گاؤں کے آر بی کے (RBK) سے تصدیق شدہ بیج اور مٹی کی جانچ کیسے مل سکتی ہے؟',
     backToQuiz: 'دوبارہ کوئز شروع کریں',
@@ -316,5 +346,3 @@ export const TRANSLATIONS = {
   },
 };
 export type LanguageKey = 'en' | 'te' | 'ur';
-
-

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { getNPKAdvice, getWeatherDetails } from './agriHelpers';
+import { SCHEMES } from '../data/staticData';
+import {
+  filterEligibleSchemes,
+  getNPKAdvice,
+  getWeatherDetails,
+} from './agriHelpers';
 
 describe('agriHelpers - NPK Fertilizer Calculator', () => {
   it('should calculate NPK advice correctly for Paddy (Kharif)', () => {
@@ -10,7 +15,7 @@ describe('agriHelpers - NPK Fertilizer Calculator', () => {
     expect(advice.mop).toBe(4);
   });
 
-  it('should apply 5% discount to Urea during Yasangi (Rabi) season', () => {
+  it('should apply 5% discount to Urea during Dalva (Rabi) season', () => {
     const adviceKharif = getNPKAdvice('paddy', 10, 'kharif');
     const adviceRabi = getNPKAdvice('paddy', 10, 'rabi');
 
@@ -46,18 +51,18 @@ describe('agriHelpers - NPK Fertilizer Calculator', () => {
 
 describe('agriHelpers - Weather Engine', () => {
   it('should generate weather details deterministically for a district', () => {
-    const details1 = getWeatherDetails('Nalgonda', 'en');
-    const details2 = getWeatherDetails('Nalgonda', 'en');
-    const details3 = getWeatherDetails('Warangal', 'en');
+    const details1 = getWeatherDetails('Guntur', 'en');
+    const details2 = getWeatherDetails('Guntur', 'en');
+    const details3 = getWeatherDetails('Kurnool', 'en');
 
     expect(details1).toEqual(details2);
     expect(details1.temp).not.toBe(details3.temp);
   });
 
   it('should localize days in the forecast', () => {
-    const detailsEn = getWeatherDetails('Nalgonda', 'en');
-    const detailsTe = getWeatherDetails('Nalgonda', 'te');
-    const detailsUr = getWeatherDetails('Nalgonda', 'ur');
+    const detailsEn = getWeatherDetails('Guntur', 'en');
+    const detailsTe = getWeatherDetails('Guntur', 'te');
+    const detailsUr = getWeatherDetails('Guntur', 'ur');
 
     expect(detailsEn.forecast[0].day).toBe('Today');
     expect(detailsTe.forecast[0].day).toBe('నేడు');
@@ -65,11 +70,68 @@ describe('agriHelpers - Weather Engine', () => {
   });
 
   it('should generate valid advisory and condition strings', () => {
-    const details = getWeatherDetails('Nalgonda', 'en');
+    const details = getWeatherDetails('Guntur', 'en');
 
     expect(typeof details.conditionEn).toBe('string');
     expect(typeof details.advisoryEn).toBe('string');
     expect(details.temp).toBeGreaterThanOrEqual(28);
     expect(details.temp).toBeLessThanOrEqual(41);
+  });
+});
+
+describe('agriHelpers - Scheme Eligibility Filter', () => {
+  it('should return no schemes for non-AP residents', () => {
+    const eligible = filterEligibleSchemes(SCHEMES, {
+      isResident: false,
+      isLandowner: true,
+      isSmallFarmer: true,
+      hasCropLoan: true,
+      needsInsurance: true,
+    });
+    expect(eligible).toHaveLength(0);
+  });
+
+  it('should require needsInsurance for Dr. YSR Free Crop Insurance', () => {
+    const withoutInsurance = filterEligibleSchemes(SCHEMES, {
+      isResident: true,
+      isLandowner: true,
+      isSmallFarmer: true,
+      hasCropLoan: false,
+      needsInsurance: false,
+    });
+    const withInsurance = filterEligibleSchemes(SCHEMES, {
+      isResident: true,
+      isLandowner: true,
+      isSmallFarmer: true,
+      hasCropLoan: false,
+      needsInsurance: true,
+    });
+
+    expect(withoutInsurance.some((s) => s.id === 'free_crop_insurance')).toBe(
+      false
+    );
+    expect(withInsurance.some((s) => s.id === 'free_crop_insurance')).toBe(
+      true
+    );
+  });
+
+  it('should match Sunna Vaddi only when farmer has active crop loans', () => {
+    const noLoan = filterEligibleSchemes(SCHEMES, {
+      isResident: true,
+      isLandowner: true,
+      isSmallFarmer: false,
+      hasCropLoan: false,
+      needsInsurance: false,
+    });
+    const withLoan = filterEligibleSchemes(SCHEMES, {
+      isResident: true,
+      isLandowner: true,
+      isSmallFarmer: false,
+      hasCropLoan: true,
+      needsInsurance: false,
+    });
+
+    expect(noLoan.some((s) => s.id === 'sunna_vaddi')).toBe(false);
+    expect(withLoan.some((s) => s.id === 'sunna_vaddi')).toBe(true);
   });
 });

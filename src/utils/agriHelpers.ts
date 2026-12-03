@@ -1,4 +1,20 @@
 import { LanguageKey } from '../data/translations';
+import { QuizAnswers, Scheme } from '../types';
+
+export function filterEligibleSchemes(
+  schemes: Scheme[],
+  answers: QuizAnswers
+): Scheme[] {
+  return schemes.filter((scheme) => {
+    if (scheme.criteria.residentOnly && !answers.isResident) return false;
+    if (scheme.criteria.landownerOnly && !answers.isLandowner) return false;
+    if (scheme.criteria.smallFarmerOnly && !answers.isSmallFarmer) return false;
+    if (scheme.criteria.cropLoanOutstanding && !answers.hasCropLoan)
+      return false;
+    if (scheme.criteria.needsInsurance && !answers.needsInsurance) return false;
+    return true;
+  });
+}
 
 export interface NPKAdvice {
   urea: number;

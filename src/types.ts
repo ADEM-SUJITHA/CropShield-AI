@@ -34,17 +34,20 @@ export interface Scheme {
   };
 }
 
+export interface QuizAnswers {
+  isResident: boolean;
+  isLandowner: boolean;
+  isSmallFarmer: boolean;
+  hasCropLoan: boolean;
+  needsInsurance: boolean;
+}
+
 export interface QuizQuestion {
   id: string;
   textEn: string;
   textTe: string;
   textUr: string;
-  field:
-    | 'isResident'
-    | 'isLandowner'
-    | 'isSmallFarmer'
-    | 'hasCropLoan'
-    | 'needsInsurance';
+  field: keyof QuizAnswers;
 }
 
 export interface Center {
@@ -52,7 +55,7 @@ export interface Center {
   nameEn: string;
   nameTe: string;
   nameUr: string;
-  type: 'KVK' | 'RBK' | 'Rythu Vedika';
+  type: 'KVK' | 'RBK';
   districtEn: string;
   districtTe: string;
   districtUr: string;

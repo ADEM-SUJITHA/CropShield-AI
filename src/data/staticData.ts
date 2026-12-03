@@ -29,9 +29,6 @@ export const AP_DISTRICTS_EN = [
   'YSR Kadapa',
 ];
 
-// Alias for backwards compatibility
-export const TELANGANA_DISTRICTS_EN = AP_DISTRICTS_EN;
-
 export const SCHEMES: Scheme[] = [
   {
     id: 'annadata_sukhibhava',
@@ -172,8 +169,7 @@ export const SCHEMES: Scheme[] = [
     criteria: {
       residentOnly: true,
       landownerOnly: true,
-      smallFarmerOnly: true,
-      needsInsurance: true,
+      smallFarmerOnly: false,
     },
   },
   {
@@ -191,14 +187,12 @@ export const SCHEMES: Scheme[] = [
       '40% to 50% subsidy on individual implements and up to 40% subsidy for RBK Custom Hiring Centers (CHCs).',
     benefitsTe:
       'వ్యక్తిగత పరికరాలపై 40% నుండి 50% వరకు సబ్సిడీ, RBK రైతు గ్రూపుల కస్టమ్ హైరింగ్ సెంటర్లకు 40% సబ్సిడీ.',
-    benefitsUr:
-      'زرعی مشینری پر 40 سے 50 فیصد تک کی حکومتی سبسڈی۔',
+    benefitsUr: 'زرعی مشینری پر 40 سے 50 فیصد تک کی حکومتی سبسڈی۔',
     eligibilityEn:
       'Registered farmers and Rythu Mitra Groups (Farmer Producer Groups) in Andhra Pradesh.',
     eligibilityTe:
       'ఆంధ్రప్రదేశ్ రైతులు మరియు గ్రామస్థాయి రైతు ఉత్పత్తిదారుల సంఘాలు (FPGs/CHCs) అర్హులు.',
-    eligibilityUr:
-      'آندھرا پردیش کے رجسٹرڈ کسان اور کسان گروپ اہل ہیں۔',
+    eligibilityUr: 'آندھرا پردیش کے رجسٹرڈ کسان اور کسان گروپ اہل ہیں۔',
     howToApplyEn:
       'Apply through the AP Agros portal or through your village RBK Agriculture Assistant.',
     howToApplyTe:
@@ -220,8 +214,7 @@ export const SCHEMES: Scheme[] = [
       'Pioneering agro-ecological transformation promoting chemical-free, climate-resilient natural farming with indigenous seeds and Jeevamrutham bio-inputs.',
     descTe:
       'రసాయన రహిత, పెట్టుబడి లేని ప్రకృతి వ్యవసాయాన్ని ప్రోత్సహించే ఆంధ్రప్రదేశ్ ప్రసిద్ధ పథకం. దేశీ ఆవు ఆధారిత జీవామృతం మరియు సేంద్రీయ పద్ధతులకు శిక్షణ మరియు సహాయం.',
-    descUr:
-      'بغیر کیمیکل کے قدرتی اور نامیاتی زراعت کو فروغ دینے والا پروگرام۔',
+    descUr: 'بغیر کیمیکل کے قدرتی اور نامیاتی زراعت کو فروغ دینے والا پروگرام۔',
     benefitsEn:
       'Free training, bio-input preparation toolkits, Pre-monsoon dry sowing (PMDS) seeds, and premium market linkage.',
     benefitsTe:
@@ -232,8 +225,7 @@ export const SCHEMES: Scheme[] = [
       'Any farmer in Andhra Pradesh committed to chemical-free natural farming.',
     eligibilityTe:
       'రసాయనాలు వాడకుండా ప్రకృతి వ్యవసాయం చేయడానికి సిద్ధంగా ఉన్న ఆంధ్రప్రదేశ్ రైతులందరూ అర్హులు.',
-    eligibilityUr:
-      'کوئی بھی کسان جو قدرتی کاشتکاری کا طریقہ اپنانا چاہتا ہو۔',
+    eligibilityUr: 'کوئی بھی کسان جو قدرتی کاشتکاری کا طریقہ اپنانا چاہتا ہو۔',
     howToApplyEn:
       'Contact the APCNF Community Resource Person (CRP) stationed at your village RBK.',
     howToApplyTe:
@@ -342,10 +334,8 @@ export const CENTERS: Center[] = [
     districtEn: 'YSR Kadapa',
     districtTe: 'వైఎస్ఆర్ కడప',
     districtUr: 'وائی ایس آر کڑپہ',
-    addressEn:
-      'Agricultural Research Station, Utukur, Kadapa, AP 516003',
-    addressTe:
-      'వ్యవసాయ పరిశోధనా స్థానం, ఊటుకూరు, కడప, ఆంధ్రప్రదేశ్ 516003',
+    addressEn: 'Agricultural Research Station, Utukur, Kadapa, AP 516003',
+    addressTe: 'వ్యవసాయ పరిశోధనా స్థానం, ఊటుకూరు, కడప, ఆంధ్రప్రదేశ్ 516003',
     addressUr: 'زرعی ریسرچ اسٹیشن، اوٹوکور، کڑپہ، آندھرا پردیش',
     latitude: 14.4812,
     longitude: 78.8315,
@@ -388,7 +378,8 @@ export const CENTERS: Center[] = [
       'Village Secretariat Building, Lam Gram Panchayat, Tadikonda Mandal, Guntur, AP 522034',
     addressTe:
       'గ్రామ సచివాలయ భవనం, లాం గ్రామ పంచాయతీ, తాడికొండ మండలం, గుంటూరు, ఆంధ్రప్రదేశ్ 522034',
-    addressUr: 'ولیج سیکریٹریٹ، لام پنچایت، تاڈیکونڈہ منڈل، گنٹور، آندھرا پردیش',
+    addressUr:
+      'ولیج سیکریٹریٹ، لام پنچایت، تاڈیکونڈہ منڈل، گنٹور، آندھرا پردیش',
     latitude: 16.3912,
     longitude: 80.4321,
     contact: '+91 863 2234199',

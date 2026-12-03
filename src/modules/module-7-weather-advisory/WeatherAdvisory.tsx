@@ -34,32 +34,51 @@ export default function WeatherAdvisory({
 
   const weather = getWeatherDetails(selectedWeatherDistrict, language);
 
+  const demoNotice =
+    language === 'te'
+      ? 'సిమ్యులేటెడ్ డెమో సమాచారం'
+      : language === 'ur'
+        ? 'تخمینہ جاتی ڈیمو ڈیٹا'
+        : 'Simulated Demo Data';
+
+  const themeGradient =
+    weather.themeColor === 'blue'
+      ? 'from-indigo-50 to-blue-50 border-blue-200'
+      : weather.themeColor === 'sky'
+        ? 'from-sky-50 to-blue-50 border-sky-200'
+        : weather.themeColor === 'orange'
+          ? 'from-amber-50 to-orange-50 border-orange-200'
+          : 'from-stone-50 to-amber-50 border-stone-200';
+
   return (
     <div className="space-y-6">
-      {/* Weather configuration card */}
-      <div className="bg-white p-5 rounded-xl border border-earth-100 text-left space-y-4 shadow-2xs">
+      <div className="bg-white p-5 rounded-xl border border-earth-100 text-start space-y-4 shadow-2xs">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
-            <h3 className="text-lg font-display font-medium text-crop-900 tracking-tight flex items-center gap-2">
-              <CloudSun className="w-5.5 h-5.5 text-crop-600 animate-bounce" />
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-lg font-display font-medium text-crop-900 tracking-tight flex items-center gap-2">
+                <CloudSun className="w-5 h-5 text-crop-600" />
+                {language === 'te'
+                  ? 'జిల్లా ముందస్తు వాతావరణ నివేదిక'
+                  : language === 'ur'
+                    ? 'ضلعی زرعی موسم کی پیش گوئی'
+                    : 'District Agro-Weather Forecast'}
+              </h3>
+              <span className="px-2 py-0.5 rounded bg-stone-100 border border-stone-200 text-[10px] font-mono font-bold text-stone-700 uppercase">
+                {demoNotice}
+              </span>
+            </div>
+            <p className={`text-xs text-stone-700 mt-0.5 ${pSpacingClass}`}>
               {language === 'te'
-                ? 'జిల్లా ముందస్తు వాతావరణ నివేదిక'
-                : language === 'ur'
-                  ? 'ضلعی زرعی موسم کی پیش گوئی'
-                  : 'District Agro-Weather Forecast'}
-            </h3>
-            <p className={`text-xs text-stone-600 mt-0.5 ${pSpacingClass}`}>
-              {language === 'te'
-                ? 'ఆంధ్రప్రదేశ్ జిల్లాల ఆధారిత మైక్రో-క్లైమేట్ అంచనాలు మరియు ANGRAU వ్యవసాయ చిట్కాలు.'
+                ? 'ఆంధ్రప్రదేశ్ జిల్లాల ఆధారిత వాతావరణ సూచికలు మరియు ANGRAU వ్యవసాయ చిట్కాలు.'
                 : language === 'ur'
                   ? 'آندھرا پردیش کے اضلاع کے لحاظ سے موسم اور اہم زرعی ہدایات۔'
                   : 'Micro-climate assessments and ANGRAU agro-advisories tailored to Andhra Pradesh districts.'}
             </p>
           </div>
 
-          {/* District Dropdown Selector */}
           <div className="w-full sm:w-64">
-            <label className="block text-[10px] font-mono font-bold text-stone-500 uppercase tracking-wider mb-1">
+            <label className="block text-[10px] font-mono font-bold text-stone-600 uppercase tracking-wider mb-1">
               {language === 'te'
                 ? 'జిల్లాను ఎంచుకోండి'
                 : language === 'ur'
@@ -69,7 +88,7 @@ export default function WeatherAdvisory({
             <select
               value={selectedWeatherDistrict}
               onChange={(e) => setSelectedWeatherDistrict(e.target.value)}
-              className="w-full bg-stone-50 hover:bg-stone-100 border border-stone-200 text-xs font-bold text-stone-850 px-3.5 py-2.5 min-h-[44px] rounded-lg focus:outline-none focus:ring-1 focus:ring-crop-500 cursor-pointer transition-colors"
+              className="w-full bg-stone-50 hover:bg-stone-100 border border-stone-200 text-xs font-bold text-stone-900 px-3.5 py-2.5 min-h-[44px] rounded-lg focus:outline-none focus:ring-1 focus:ring-crop-600 cursor-pointer transition-colors"
             >
               {AP_DISTRICTS_EN.map((dist) => (
                 <option key={dist} value={dist}>
@@ -81,18 +100,16 @@ export default function WeatherAdvisory({
         </div>
       </div>
 
-      {/* Major Weather Summary Display Grid */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-        {/* Primary Climate Status Box */}
         <div
-          className={`md:col-span-4 bg-gradient-to-br ${weather.themeColor === 'blue' ? 'from-indigo-50 to-blue-50/50 border-blue-200' : weather.themeColor === 'sky' ? 'from-sky-50 to-blue-50/20 border-sky-100' : weather.themeColor === 'orange' ? 'from-amber-50 to-orange-50/40 border-orange-200' : 'from-stone-50 to-amber-50/20 border-stone-200'} p-6 rounded-xl border flex flex-col justify-between text-left relative overflow-hidden h-full min-h-[225px] shadow-2xs`}
+          className={`md:col-span-4 bg-gradient-to-br ${themeGradient} p-6 rounded-xl border flex flex-col justify-between text-start relative overflow-hidden h-full min-h-[225px] shadow-2xs`}
         >
-          <div className="absolute right-[-10px] bottom-[-15px] text-[100px] opacity-15 select-none pointer-events-none">
+          <div className="absolute end-[-10px] bottom-[-15px] text-[100px] opacity-15 select-none pointer-events-none">
             {weather.icon}
           </div>
 
           <div className="space-y-4">
-            <span className="text-xs font-mono font-bold text-crop-800 uppercase bg-white/70 px-2 py-1 rounded border border-crop-100/40 tracking-wider">
+            <span className="text-xs font-mono font-bold text-crop-900 uppercase bg-white px-2 py-1 rounded border border-crop-100 tracking-wider">
               📍 {selectedWeatherDistrict}
             </span>
 
@@ -104,14 +121,14 @@ export default function WeatherAdvisory({
             </div>
 
             <div>
-              <h4 className="text-base font-bold text-stone-850">
+              <h4 className="text-base font-bold text-stone-900">
                 {language === 'te'
                   ? weather.conditionTe
                   : language === 'ur'
                     ? weather.conditionUr
                     : weather.conditionEn}
               </h4>
-              <p className="text-[10px] text-stone-600 mt-0.5 font-sans font-semibold">
+              <p className="text-[11px] text-stone-700 mt-0.5 font-sans font-semibold">
                 {language === 'te'
                   ? 'ఆంధ్రప్రదేశ్ స్మార్ట్ వాతావరణ అంచనా'
                   : language === 'ur'
@@ -121,18 +138,13 @@ export default function WeatherAdvisory({
             </div>
           </div>
 
-          <div className="text-[11px] text-stone-500 font-mono mt-4 pt-3 border-t border-stone-200/30">
-            {language === 'te'
-              ? 'తాజాకాల సమాచారం: 2026'
-              : language === 'ur'
-                ? 'تازہ ترین اپ ڈیٹ: 2026'
-                : 'Last Updated: 2026'}
+          <div className="text-[11px] text-stone-600 font-mono mt-4 pt-3 border-t border-stone-300/40">
+            {demoNotice}
           </div>
         </div>
 
-        {/* Metrics parameters list */}
-        <div className="md:col-span-8 bg-white p-6 rounded-xl border border-earth-100 text-left space-y-4 flex flex-col justify-between shadow-2xs">
-          <h4 className="text-xs font-mono font-bold text-crop-700 uppercase tracking-wider border-b border-stone-50 pb-2">
+        <div className="md:col-span-8 bg-white p-6 rounded-xl border border-earth-100 text-start space-y-4 flex flex-col justify-between shadow-2xs">
+          <h4 className="text-xs font-mono font-bold text-crop-700 uppercase tracking-wider border-b border-stone-200 pb-2">
             📊{' '}
             {language === 'te'
               ? 'వ్యవసాయ వాతావరణ సూచికలు'
@@ -142,20 +154,19 @@ export default function WeatherAdvisory({
           </h4>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-            {/* Temp */}
-            <div className="bg-stone-50/60 p-3 rounded-lg border border-stone-150/40 space-y-2">
-              <span className="text-stone-500 flex items-center gap-1.5 text-[11px] font-sans font-bold">
-                <Thermometer className="w-4 h-4 text-orange-500" />
+            <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-2">
+              <span className="text-stone-700 flex items-center gap-1.5 text-[11px] font-sans font-bold">
+                <Thermometer className="w-4 h-4 text-orange-600" />
                 {language === 'te'
                   ? 'గాలి ఉష్ణోగ్రత'
                   : language === 'ur'
                     ? 'درجہ حرارت'
                     : 'Air Temp'}
               </span>
-              <div className="text-lg font-black text-stone-800">
+              <div className="text-lg font-black text-stone-900">
                 {weather.temp}°C
               </div>
-              <div className="text-[9px] text-stone-500 leading-normal">
+              <div className="text-[10px] text-stone-600 leading-normal">
                 {weather.temp > 37
                   ? language === 'te'
                     ? 'అధిక వేడి స్థితి'
@@ -170,20 +181,19 @@ export default function WeatherAdvisory({
               </div>
             </div>
 
-            {/* Humidity */}
-            <div className="bg-stone-50/60 p-3 rounded-lg border border-stone-150/40 space-y-2">
-              <span className="text-stone-500 flex items-center gap-1.5 text-[11px] font-sans font-bold">
-                <Droplets className="w-4 h-4 text-blue-500" />
+            <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-2">
+              <span className="text-stone-700 flex items-center gap-1.5 text-[11px] font-sans font-bold">
+                <Droplets className="w-4 h-4 text-blue-600" />
                 {language === 'te'
                   ? 'గాలిలో తేమ'
                   : language === 'ur'
                     ? 'ہوا میں نمی'
                     : 'Relative Humidity'}
               </span>
-              <div className="text-lg font-black text-stone-800">
+              <div className="text-lg font-black text-stone-900">
                 {weather.humidity}%
               </div>
-              <div className="text-[9px] text-stone-500 leading-normal">
+              <div className="text-[10px] text-stone-600 leading-normal">
                 {weather.humidity > 75
                   ? language === 'te'
                     ? 'కీటకాల వ్యాప్తికి అనుకూలం'
@@ -198,20 +208,19 @@ export default function WeatherAdvisory({
               </div>
             </div>
 
-            {/* Rain probability */}
-            <div className="bg-stone-50/60 p-3 rounded-lg border border-stone-150/40 space-y-2">
-              <span className="text-stone-500 flex items-center gap-1.5 text-[11px] font-sans font-bold">
-                <CloudRain className="w-4 h-4 text-sky-500" />
+            <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-2">
+              <span className="text-stone-700 flex items-center gap-1.5 text-[11px] font-sans font-bold">
+                <CloudRain className="w-4 h-4 text-sky-600" />
                 {language === 'te'
                   ? 'వర్షపు సంభావ్యత'
                   : language === 'ur'
                     ? 'بارش کا امکان'
                     : 'Precipitation'}
               </span>
-              <div className="text-lg font-black text-stone-800">
+              <div className="text-lg font-black text-stone-900">
                 {weather.rainProb}%
               </div>
-              <div className="text-[9px] text-stone-500 leading-normal">
+              <div className="text-[10px] text-stone-600 leading-normal">
                 {weather.rainProb > 60
                   ? language === 'te'
                     ? 'పిచికారీ నిలిపివేయండి'
@@ -226,20 +235,19 @@ export default function WeatherAdvisory({
               </div>
             </div>
 
-            {/* Soil moisture */}
-            <div className="bg-stone-50/60 p-3 rounded-lg border border-stone-150/40 space-y-2">
-              <span className="text-stone-500 flex items-center gap-1.5 text-[11px] font-sans font-bold">
-                <Wheat className="w-4 h-4 text-emerald-600" />
+            <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-2">
+              <span className="text-stone-700 flex items-center gap-1.5 text-[11px] font-sans font-bold">
+                <Wheat className="w-4 h-4 text-emerald-700" />
                 {language === 'te'
                   ? 'నేలలో తడి శాతం'
                   : language === 'ur'
                     ? 'مٹی کی نمی'
                     : 'Soil Moisture'}
               </span>
-              <div className="text-lg font-black text-stone-800">
+              <div className="text-lg font-black text-stone-900">
                 {weather.soilMoisture}%
               </div>
-              <div className="text-[9px] text-stone-500 leading-normal">
+              <div className="text-[10px] text-stone-600 leading-normal">
                 {weather.soilMoisture < 25
                   ? language === 'te'
                     ? 'వెంటనే నీరు పెట్టాలి'
@@ -254,20 +262,19 @@ export default function WeatherAdvisory({
               </div>
             </div>
 
-            {/* Windspeed */}
-            <div className="bg-stone-50/60 p-3 rounded-lg border border-stone-150/40 space-y-2 col-span-2 sm:col-span-2">
-              <span className="text-stone-500 flex items-center gap-1.5 text-[11px] font-sans font-bold">
-                <Wind className="w-4 h-4 text-teal-600" />
+            <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-2 col-span-2">
+              <span className="text-stone-700 flex items-center gap-1.5 text-[11px] font-sans font-bold">
+                <Wind className="w-4 h-4 text-teal-700" />
                 {language === 'te'
                   ? 'గాలి వేగము'
                   : language === 'ur'
                     ? 'ہوا کی رفتار'
                     : 'Wind Speed & Drift'}
               </span>
-              <div className="text-lg font-black text-stone-800">
+              <div className="text-lg font-black text-stone-900">
                 {weather.windSpeed} km/h
               </div>
-              <div className="text-[9px] text-stone-500 leading-normal">
+              <div className="text-[10px] text-stone-600 leading-normal">
                 {weather.windSpeed > 15
                   ? language === 'te'
                     ? 'వేగవంతమైన గాలి - పిచికారీ తగదు'
@@ -277,7 +284,7 @@ export default function WeatherAdvisory({
                   : language === 'te'
                     ? 'పిచికారీకి అనుకూలం'
                     : language === 'ur'
-                      ? 'سپرے کے لیے موضوع'
+                      ? 'سپرے کے لیے موزوں'
                       : 'Stable breeze - optimal spraying'}
               </div>
             </div>
@@ -285,16 +292,22 @@ export default function WeatherAdvisory({
         </div>
       </div>
 
-      {/* ANGRAU Smart Agro-Advisory Warn Panel */}
-      <div className="bg-gradient-to-r from-crop-800 to-crop-950 p-5 rounded-xl text-white text-left shadow-sm flex flex-col sm:flex-row items-center gap-4 border border-crop-950">
+      <div className="bg-crop-900 p-5 rounded-xl text-white text-start shadow-sm flex flex-col sm:flex-row items-center gap-4 border border-crop-900">
         <div className="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center shrink-0 border border-white/15">
-          <Sparkles className="w-6 h-6 text-yellow-300 animate-pulse" />
+          <Sparkles className="w-6 h-6 text-yellow-300" />
         </div>
         <div className="space-y-1">
           <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-yellow-300">
-            🎓 ANGRAU Smart Advisor System (వాతావరణ సిఫార్సులు / مشورہ)
+            🎓{' '}
+            {language === 'te'
+              ? 'ANGRAU స్మార్ట్ వాతావరణ సలహా'
+              : language === 'ur'
+                ? 'ANGRAU سمارٹ موسمی مشورہ'
+                : 'ANGRAU Smart Advisor System'}
           </h4>
-          <p className={`text-xs font-sans tracking-wide font-medium ${pSpacingClass}`}>
+          <p
+            className={`text-xs font-sans tracking-wide font-medium ${pSpacingClass}`}
+          >
             {language === 'te'
               ? weather.advisoryTe
               : language === 'ur'
@@ -304,9 +317,8 @@ export default function WeatherAdvisory({
         </div>
       </div>
 
-      {/* 3-Day Weather Trend Outlook */}
-      <div className="space-y-3 text-left">
-        <h4 className="text-xs font-mono font-bold text-stone-700 uppercase tracking-widest pl-1">
+      <div className="space-y-3 text-start">
+        <h4 className="text-xs font-mono font-bold text-stone-700 uppercase tracking-widest ps-1">
           📅{' '}
           {language === 'te'
             ? 'రాబోవు 3 రోజుల వివరాలు'
@@ -320,24 +332,24 @@ export default function WeatherAdvisory({
             <motion.div
               key={index}
               whileHover={{ scale: 1.01 }}
-              className="bg-white p-4 rounded-xl border border-earth-100 flex items-center justify-between shadow-3xs"
+              className="bg-white p-4 rounded-xl border border-earth-100 flex items-center justify-between shadow-2xs"
             >
               <div className="space-y-0.5">
-                <span className="text-[10px] font-mono font-bold text-stone-500 uppercase">
+                <span className="text-[10px] font-mono font-bold text-stone-600 uppercase">
                   {dayItem.day}
                 </span>
-                <h5 className="text-[13px] font-bold text-stone-800">
+                <h5 className="text-[13px] font-bold text-stone-900">
                   {dayItem.desc}
                 </h5>
               </div>
 
               <div className="flex items-center gap-3">
                 <span className="text-xl">{dayItem.icon}</span>
-                <div className="text-right">
-                  <div className="text-xs font-black text-stone-850">
+                <div className="text-end">
+                  <div className="text-xs font-black text-stone-900">
                     {dayItem.temp}
                   </div>
-                  <div className="text-[9px] text-stone-500 font-mono">
+                  <div className="text-[10px] text-stone-600 font-mono">
                     💧 {dayItem.rain}{' '}
                     {language === 'te'
                       ? 'వర్షం'
